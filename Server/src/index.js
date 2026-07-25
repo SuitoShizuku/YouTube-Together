@@ -9,6 +9,7 @@ export class SyncServer {
       isAllowed: false,
       updatedAt: Date.now()
     };
+    this.SECRET_TOKEN = "YOUR_PASSWORD";
   }
 
   async fetch(request) {
@@ -50,6 +51,11 @@ export class SyncServer {
       const parsed = JSON.parse(message);
       
       if (parsed.type === "update_state") {
+        if (!parsed.data || parsed.data.token !== this.SECRET_TOKEN) {
+          console.log("[Unauthorized] 認証失敗: 不正な送信をブロックしました。");
+          return;
+        }
+
         this.currentState = {
           videoId: parsed.data.videoId,
           currentTime: parsed.data.currentTime,
@@ -59,9 +65,17 @@ export class SyncServer {
           updatedAt: Date.now()
         };
 
+        const broadcastData = {
+          videoId: this.currentState.videoId,
+          currentTime: this.currentState.currentTime,
+          isPlaying: this.currentState.isPlaying,
+          category: this.currentState.category,
+          isAllowed: this.currentState.isAllowed
+        };
+
         const responseMessage = JSON.stringify({
           type: "sync_state",
-          data: this.currentState
+          data: broadcastData
         });
 
         for (const socket of this.state.getWebSockets()) {
@@ -69,11 +83,11 @@ export class SyncServer {
         }
       }
     } catch (e) {
+      console.log(e)
     }
   }
 
-  async webSocketClose(ws, code, reason, wasClean) {
-  }
+  async webSocketClose(ws, code, reason, wasClean) {}
 }
 
 export default {

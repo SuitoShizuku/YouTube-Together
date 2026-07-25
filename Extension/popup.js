@@ -17,17 +17,23 @@ const YOUTUBE_CATEGORIES = [
 
 document.addEventListener("DOMContentLoaded", async () => {
   const masterToggle = document.getElementById("master-toggle");
+  const authTokenInput = document.getElementById("authToken");
   const container = document.getElementById("category-container");
 
-  const savedData = await chrome.storage.local.get(["masterEnabled", "categorySettings"]);
+  const savedData = await chrome.storage.local.get(["masterEnabled", "categorySettings", "authToken"]);
   
   const masterEnabled = savedData.masterEnabled !== undefined ? savedData.masterEnabled : true;
   const categorySettings = savedData.categorySettings || {};
+  authTokenInput.value = savedData.authToken || "";
 
   masterToggle.checked = masterEnabled;
 
   masterToggle.addEventListener("change", () => {
     chrome.storage.local.set({ masterEnabled: masterToggle.checked });
+  });
+
+  authTokenInput.addEventListener("input", () => {
+    chrome.storage.local.set({ authToken: authTokenInput.value });
   });
 
   YOUTUBE_CATEGORIES.forEach(cat => {

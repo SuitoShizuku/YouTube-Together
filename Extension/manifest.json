@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Together Host",
+  "name": "YouTube Together",
   "version": "1.0.0",
   "description": "再生中のYouTube動画情報をWebSocketで中継サーバーへ送信します。",
   "permissions": [

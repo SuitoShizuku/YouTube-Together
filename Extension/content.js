@@ -1,7 +1,6 @@
 const WS_URL = "wss://youtube-together-host.example.com";
 
 let socket = null;
-let lastState = {};
 
 function connectWebSocket() {
   socket = new WebSocket(WS_URL);
@@ -14,8 +13,7 @@ function connectWebSocket() {
     setTimeout(connectWebSocket, 5000);
   };
 
-  socket.onerror = (err) => {
-  };
+  socket.onerror = (err) => {};
 }
 
 function getCategoryName() {
@@ -41,12 +39,14 @@ async function checkAndSendState() {
 
   let masterEnabled = true;
   let categorySettings = {};
+  let authToken = "";
 
   try {
     if (chrome.runtime?.id) {
-      const settings = await chrome.storage.local.get(["masterEnabled", "categorySettings"]);
+      const settings = await chrome.storage.local.get(["masterEnabled", "categorySettings", "authToken"]);
       masterEnabled = settings.masterEnabled !== undefined ? settings.masterEnabled : true;
       categorySettings = settings.categorySettings || {};
+      authToken = settings.authToken || "";
     }
   } catch (e) {
     return;
@@ -61,6 +61,7 @@ async function checkAndSendState() {
   const isAllowed = masterEnabled && isCategoryAllowed;
 
   const currentState = {
+    token: authToken,
     videoId: videoId,
     currentTime: video.currentTime,
     isPlaying: !video.paused,
@@ -77,5 +78,4 @@ async function checkAndSendState() {
 }
 
 setInterval(checkAndSendState, 1000);
-
 connectWebSocket();
