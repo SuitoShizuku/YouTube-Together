@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Together Host",
+  "version": "1.0.0",
+  "description": "再生中のYouTube動画情報をWebSocketで中継サーバーへ送信します。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
