@@ -1,0 +1,19 @@
+{
+  "name": "youtube-together-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SYNC_SERVER",
+        "class_name": "SyncServer"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SyncServer"]
+    }
+  ]
+}
